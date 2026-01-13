@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Home</title>
+
+    <!-- Mobile only -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html, body {
+            width: 100%;
+            min-height: 100%;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+            background: #ffffff;
+        }
+
+        /* App container */
+        .app {
+            width: 100%;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* ===== HEADER ===== */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 66px;
+            background: #ffffff;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            padding: 0 14px;
+            border-bottom: 1px solid #e5e7eb;
+
+            box-shadow:
+                0 2px 4px rgba(0, 0, 0, 0.06),
+                0 10px 18px rgba(0, 0, 0, 0.04);
+
+            z-index: 100;
+        }
+
+        /* KIRI */
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logo {
+            width: 32px;
+            height: 32px;
+            object-fit: contain;
+        }
+
+        .title {
+            font-size: 14px;
+            font-weight: 600;
+            line-height: 1.2;
+            color: #111827;   /* abu gelap, lebih lembut */
+        }
+
+        /* KANAN */
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        /* ICON BUTTON */
+        .icon-btn {
+            padding: 10px;
+            cursor: pointer;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .icon-btn svg {
+            display: block;
+            stroke: #111827;   /* samakan warna ikon */
+        }
+
+        /* MENU */
+        .menu-btn {
+            padding: 10px;
+            cursor: pointer;
+        }
+
+        .menu-icon {
+            width: 22px;
+            height: 16px;
+
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .menu-icon span {
+            display: block;
+            height: 2px;
+            width: 100%;
+            background-color: #111827;  /* bukan hitam murni */
+            border-radius: 2px;
+        }
+
+        /* ===== CONTENT ===== */
+        .screen {
+            flex: 1;
+            margin-top: 56px; /* tinggi header */
+            padding: 16px;
+
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+
+            padding-bottom: calc(16px + env(safe-area-inset-bottom));
+        }
+
+        /* HOME CONTENT */
+        .home-hero {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            margin-top: 20px;
+        }
+
+        .home-hero img {
+            width: 100%;
+            border-radius: 10px;
+            object-fit: cover;
+        }
+
+        .home-text h2 {
+            font-size: 16px;
+            font-weight: 600;
+            color: #111827;
+        }
+
+        .home-text p {
+            font-size: 14px;
+            line-height: 1.6;
+            color: #374151;
+        }
+
+        /* BANSOS CARD (LEBIH KECIL DARI HERO & TERPISAH JELAS) */
+        .bansos-card {
+            margin: 30px 28px;   /* kiri-kanan dibuat masuk */
+            background: #f9fafb; /* beda halus dari putih luar */
+            border-radius: 12px;
+            overflow: hidden;
+
+            /* shadow di semua sisi, bawah & samping lebih terasa */
+            box-shadow:
+                0 2px 4px rgba(0, 0, 0, 0.06),     /* atas halus */
+                0 6px 12px rgba(0, 0, 0, 0.10),    /* tengah */
+                0 14px 24px rgba(0, 0, 0, 0.06);   /* bawah memudar */
+        }
+
+        /* GAMBAR DALAM KOTAK (LEBIH KECIL DARI HERO) */
+        .bansos-card img {
+            width: 100%;
+            height: 130px;   /* sebelumnya 160px */
+            object-fit: cover;
+        }
+
+        /* ISI KOTAK */
+        .bansos-content {
+            padding: 12px;   /* diperkecil */
+        }
+
+        .bansos-content h3 {
+            font-size: 14px;
+            font-weight: 600;
+            color: #111827;
+            margin-bottom: 6px;
+        }
+
+        .bansos-desc {
+            font-size: 12.5px;
+            line-height: 1.5;
+            color: #374151;
+            margin-bottom: 6px;
+        }
+
+        .bansos-nominal {
+            font-size: 12.5px;
+            color: #111827;
+            margin-bottom: 10px;
+        }
+
+        /* TOMBOL */
+        .bansos-btn {
+            width: 100%;
+            padding: 9px;
+            font-size: 13px;
+            font-weight: 600;
+
+            background: #2563eb;
+            color: #ffffff;
+
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        /* FOOTER */
+        .footer {
+            margin-top: 24px;
+            padding-bottom: 65px; /* ruang untuk bottom-bar */
+            background: #ffffff;
+        }
+
+        /* Banner */
+        .footer-banner img {
+            width: 100%;
+            height: 140px;
+            object-fit: cover;
+        }
+
+        /* Info resmi */
+        .footer-info {
+            padding: 20px 16px;
+        }
+
+        .footer-logo {
+            width: 48px;
+            margin-bottom: 8px;
+        }
+
+        .footer-info h4 {
+            font-size: 13px;
+            font-weight: 700;
+            line-height: 1.4;
+            margin-bottom: 12px;
+        }
+
+        .footer-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+            font-size: 13px;
+            margin-bottom: 8px;
+            color: #111827;
+        }
+
+        /* Sosial */
+        .footer-social {
+            display: flex;
+            justify-content: center;
+            gap: 14px;
+            padding: 12px 0 20px;
+        }
+
+        .social-circle {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            border: 3px solid #9db4d8;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: #1f3c88;
+        }
+
+        /* Bar bawah */
+        .footer-bottom {
+            background: #1f3c88;
+            color: #ffffff;
+            text-align: center;
+            font-size: 12px;
+            padding: 12px;
+        }
+
+        /* ===== BOTTOM ACTION BAR ===== */
+        .bottom-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 64px;
+
+            background: #ffffff;
+            border-top: 1px solid #e5e7eb;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            padding: 0 14px;
+            z-index: 200;
+
+            /* bayangan ke atas */
+            box-shadow: 
+                0 -4px 10px rgba(0, 0, 0, 0.08),
+                0 -10px 24px rgba(0, 0, 0, 0.04);
+        }
+
+        /* Tombol utama */
+        .cek-btn {
+            width: 100%;
+            max-width: 420px;
+
+            height: 44px;
+            border-radius: 10px;
+            border: none;
+
+            background: #1f3c88; /* biru pemerintah */
+            color: #ffffff;
+
+            font-size: 14px;
+            font-weight: 600;
+
+            cursor: pointer;
+        }
+
+        .safe-area {
+            height: env(safe-area-inset-bottom);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="app">
+
+        <!-- HEADER FIXED -->
+        <div class="header">
+            <div class="header-left">
+                <img src="../assets/kemensos.png" alt="Logo" class="logo">
+                <div class="title">
+                    KEMENTERIAN SOSIAL<br>
+                    REPUBLIK INDONESIA
+                </div>
+            </div>
+
+            <div class="header-right">
+                <!-- SEARCH ICON -->
+                <div class="icon-btn" onclick="openSearch()">
+                    <svg viewBox="0 0 24 24" width="20" height="20">
+                        <circle cx="11" cy="11" r="7" stroke="black" stroke-width="2" fill="none"/>
+                        <line x1="16.5" y1="16.5" x2="21" y2="21" stroke="black" stroke-width="2"/>
+                    </svg>
+                </div>
+
+                <!-- MENU ICON -->
+                <div class="menu-btn" onclick="openMenu()">
+                    <div class="menu-icon">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- CONTENT (SCROLLABLE) -->
+        <div class="screen">
+            <div class="home-hero">
+                <img src="../assets/ii.jpg" alt="Presiden Republik Indonesia">
+
+                <div class="home-text">
+                    <h2>Layanan Informasi Bantuan Sosial</h2>
+                    <p>
+                        Pemerintah Republik Indonesia melalui Kementerian Sosial menyediakan
+                        layanan informasi bantuan sosial bagi masyarakat.
+                    </p>
+                    <p>
+                        Melalui layanan ini, masyarakat dapat memperoleh informasi mengenai
+                        jenis bantuan sosial yang tersedia, mengajukan permohonan bantuan,
+                        serta melakukan pengecekan data penerima manfaat secara transparan
+                        dan bertanggung jawab.
+                    </p>
+                </div>
+            </div>
+
+            <div class="bansos-card">
+                <img src="../assets/blt.jpg" alt="Bantuan Langsung Tunai">
+
+                <div class="bansos-content">
+                    <h3>Bantuan Langsung Tunai (BLT)</h3>
+
+                    <p class="bansos-desc">
+                        Bantuan Langsung Tunai diberikan kepada masyarakat yang
+                        terdampak kondisi ekonomi tertentu sesuai dengan ketentuan
+                        yang berlaku.
+                    </p>
+
+                    <p class="bansos-nominal">
+                        Nominal bantuan: <strong>Rp300.000 – Rp600.000</strong>
+                    </p>
+
+                    <button class="bansos-btn" onclick="goAjukan()">
+                        Ajukan Bantuan
+                    </button>
+                </div>
+            </div>
+
+            <div class="bansos-card">
+                <img src="../assets/pkh.jpg" alt="Program Keluarga Harapan">
+
+                <div class="bansos-content">
+                    <h3>Program Keluarga Harapan (PKH)</h3>
+
+                    <p class="bansos-desc">
+                        Program Keluarga Harapan merupakan bantuan sosial bersyarat
+                        yang diberikan kepada keluarga kurang mampu untuk mendukung
+                        kesejahteraan dan akses layanan dasar.
+                    </p>
+
+                    <p class="bansos-nominal">
+                        Nominal bantuan: <strong>Rp900.000 – Rp3.000.000</strong>
+                    </p>
+
+                    <button class="bansos-btn" onclick="goAjukan()">
+                        Ajukan Bantuan
+                    </button>
+                </div>
+            </div>
+
+            <!-- BANSOS 3 -->
+            <div class="bansos-card">
+                <img src="../assets/bpnt.jpg" alt="Bantuan Pangan Non Tunai">
+
+                <div class="bansos-content">
+                    <h3>Bantuan Pangan Non Tunai (BPNT)</h3>
+
+                    <p class="bansos-desc">
+                        Bantuan pangan bagi keluarga penerima manfaat untuk memenuhi
+                        kebutuhan pokok melalui mekanisme non tunai.
+                    </p>
+
+                    <p class="bansos-nominal">
+                        Nominal bantuan: <strong>Rp200.000 / bulan</strong>
+                    </p>
+
+                    <button class="bansos-btn" onclick="goAjukan()">
+                        Ajukan Bantuan
+                    </button>
+                </div>
+            </div>
+
+            <!-- BANSOS 4 -->
+            <div class="bansos-card">
+                <img src="../assets/blt-dana-desa.jpg" alt="BLT Dana Desa">
+
+                <div class="bansos-content">
+                    <h3>BLT Dana Desa</h3>
+
+                    <p class="bansos-desc">
+                        Bantuan langsung tunai yang bersumber dari Dana Desa
+                        bagi masyarakat desa yang memenuhi kriteria.
+                    </p>
+
+                    <p class="bansos-nominal">
+                        Nominal bantuan: <strong>Rp300.000 / bulan</strong>
+                    </p>
+
+                    <button class="bansos-btn" onclick="goAjukan()">
+                        Ajukan Bantuan
+                    </button>
+                </div>
+            </div>
+
+            <!-- BANSOS 5 -->
+            <div class="bansos-card">
+                <img src="../assets/bansos-lansia.jpg" alt="Bantuan Sosial Lansia">
+
+                <div class="bansos-content">
+                    <h3>Bantuan Sosial Lansia</h3>
+
+                    <p class="bansos-desc">
+                        Bantuan sosial yang diberikan kepada lanjut usia
+                        untuk mendukung kebutuhan dasar dan kesejahteraan.
+                    </p>
+
+                    <p class="bansos-nominal">
+                        Nominal bantuan: <strong>Rp2.400.000 / tahun</strong>
+                    </p>
+
+                    <button class="bansos-btn" onclick="goAjukan()">
+                        Ajukan Bantuan
+                    </button>
+                </div>
+            </div>
+
+            <!-- BANSOS 6 -->
+            <div class="bansos-card">
+                <img src="../assets/bsu.jpg" alt="Bantuan Subsidi Upah">
+
+                <div class="bansos-content">
+                    <h3>Bantuan Subsidi Upah (BSU)</h3>
+
+                    <p class="bansos-desc">
+                        Bantuan pemerintah bagi pekerja atau buruh yang memenuhi
+                        persyaratan tertentu sesuai ketentuan yang berlaku.
+                    </p>
+
+                    <p class="bansos-nominal">
+                        Nominal bantuan: <strong>Rp600.000</strong>
+                    </p>
+
+                    <button class="bansos-btn" onclick="goAjukan()">
+                        Ajukan Bantuan
+                    </button>
+                </div>
+            </div>
+
+            <!-- BANSOS 7 -->
+            <div class="bansos-card">
+                <img src="../assets/pip.jpg" alt="Program Indonesia Pintar">
+
+                <div class="bansos-content">
+                    <h3>Program Indonesia Pintar (PIP)</h3>
+
+                    <p class="bansos-desc">
+                        Bantuan pendidikan bagi peserta didik dari keluarga
+                        kurang mampu untuk mendukung keberlanjutan sekolah.
+                    </p>
+
+                    <p class="bansos-nominal">
+                        Nominal bantuan: <strong>Rp450.000 – Rp1.800.000 / tahun</strong>
+                    </p>
+
+                    <button class="bansos-btn" onclick="goAjukan()">
+                        Ajukan Bantuan
+                    </button>
+                </div>
+            </div>
+
+            <!-- BANSOS 8 -->
+            <div class="bansos-card">
+                <img src="../assets/bansos-disabilitas.jpg" alt="Bantuan Sosial Disabilitas">
+
+                <div class="bansos-content">
+                    <h3>Bantuan Sosial Disabilitas</h3>
+
+                    <p class="bansos-desc">
+                        Bantuan sosial bagi penyandang disabilitas
+                        untuk mendukung pemenuhan kebutuhan dasar.
+                    </p>
+
+                    <p class="bansos-nominal">
+                        Nominal bantuan: <strong>Rp2.400.000 / tahun</strong>
+                    </p>
+
+                    <button class="bansos-btn" onclick="goAjukan()">
+                        Ajukan Bantuan
+                    </button>
+                </div>
+            </div>
+
+            <!-- FOOTER -->
+            <footer class="footer">
+
+                <!-- Banner atas -->
+                <div class="footer-banner">
+                    <img src="../assets/footer-kemensos.png" alt="#KemensosSelaluAda">
+                </div>
+
+                <!-- Info resmi -->
+                <div class="footer-info">
+                    <img src="../assets/kemensos.png" class="footer-logo" alt="Kemensos">
+
+                    <h4>KEMENTERIAN SOSIAL<br>REPUBLIK INDONESIA</h4>
+
+                    <div class="footer-item">
+                        <span>📍</span>
+                        <p>Jl. Salemba Raya No. 28, Jakarta Pusat</p>
+                    </div>
+
+                    <div class="footer-item">
+                        <span>📞</span>
+                        <p>171</p>
+                    </div>
+
+                    <div class="footer-item">
+                        <span>✉️</span>
+                        <p>persuratan@kemsos.go.id</p>
+                    </div>
+                </div>
+
+                <!-- Sosial media -->
+                <div class="footer-social">
+                    <div class="social-circle">▶</div>
+                    <div class="social-circle">♪</div>
+                    <div class="social-circle">◎</div>
+                    <div class="social-circle">𝕏</div>
+                    <div class="social-circle">f</div>
+                </div>
+
+                <!-- Copyright -->
+                <div class="footer-bottom">
+                    <p>© 2026 Kementerian Sosial Republik Indonesia</p>
+                </div>
+
+            </footer>
+
+        </div>
+
+        <!-- BOTTOM ACTION BAR -->
+        <div class="bottom-bar">
+            <button class="cek-btn" onclick="goCek()">
+                🔍 Cek Penerima Manfaat
+            </button>
+        </div>
+
+        <div class="safe-area"></div>
+
+    </div>
+
+    <script>
+        function openMenu() {
+            alert("Menu diklik");
+        }
+        function openSearch() {
+            alert("Search diklik");
+        }
+
+        function goAjukan() {
+            window.location.href = "portal.html?mode=ajukan";
+        }
+        function goCek() {
+            window.location.href = "portal.html?mode=cek";
+        }
+    </script>
+
+</body>
+</html>
