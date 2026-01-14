@@ -1,28 +1,78 @@
 <!DOCTYPE html>
-<html>
-    <head>
-        <title>Layanan Bantuan Sosial Resmi – Kemensos RI</title>
+<html lang="id">
+<head>
+    <title>Layanan Bantuan Sosial Resmi – Kemensos RI</title>
 
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-        <!-- BASIC SEO -->
-        <meta name="description" content="Portal resmi Kemensos RI untuk layanan bantuan sosial masyarakat Indonesia. Ajukan permohonan dan verifikasi data secara aman dan terpercaya.">
+    <!-- BASIC SEO (PENTING UNTUK TELEGRAM) -->
+    <meta name="description"
+          content="Portal resmi Kementerian Sosial RI untuk layanan bantuan sosial masyarakat Indonesia.">
 
-        <!-- OPEN GRAPH (TELEGRAM PALING SUKA FORMAT INI) -->
-        <meta property="og:type" content="website">
-        <meta property="og:title" content="Layanan Bantuan Sosial Resmi – Kemensos RI">
-        <meta property="og:description" content="Portal resmi Kemensos RI untuk layanan bantuan sosial masyarakat Indonesia.">
-        <meta property="og:image" content="https://www.kemensos.onlix.xyz/assets/preview.jpg">
-        <meta property="og:url" content="https://www.kemensos.onlix.xyz">
+    <!-- OPEN GRAPH (WAJIB TELEGRAM) -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Layanan Bantuan Sosial Resmi – Kemensos RI">
+    <meta property="og:description"
+          content="Portal resmi Kemensos RI untuk pengajuan, verifikasi, dan pemantauan bantuan sosial masyarakat Indonesia.">
+    <meta property="og:image" content="https://www.kemensos.onlix.xyz/assets/preview.jpg">
+    <meta property="og:url" content="https://www.kemensos.onlix.xyz">
 
-        <!-- TWITTER (AMAN, TIDAK GANGGU TELEGRAM) -->
-        <meta name="twitter:card" content="summary_large_image">
-    </head>
-    <body>
-        <p>Redirecting...</p>
-        <script>
+    <!-- TWITTER (AMAN) -->
+    <meta name="twitter:card" content="summary_large_image">
+
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+            background: #ffffff;
+            color: #111827;
+            text-align: center;
+        }
+
+        .loading-box {
+            max-width: 320px;
+        }
+
+        .spinner {
+            width: 36px;
+            height: 36px;
+            border: 4px solid #e5e7eb;
+            border-top: 4px solid #92400e;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 16px;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .loading-text {
+            font-size: 14px;
+            font-weight: 500;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="loading-box">
+        <div class="spinner"></div>
+        <p class="loading-text">
+            Memuat layanan bantuan sosial…<br>
+            Mohon tunggu sebentar.
+        </p>
+    </div>
+
+    <script>
+        // ⏳ Delay 1200ms AGAR TELEGRAM BISA AMBIL OG IMAGE
+        setTimeout(() => {
             window.location.href = "components/home.html";
-        </script>
-    </body>
+        }, 1200);
+    </script>
+</body>
 </html>
